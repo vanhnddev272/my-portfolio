@@ -2,8 +2,11 @@
 'use client'
 
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { motion, Variants } from 'framer-motion'
 import { Hero } from '@/components/sections/Hero'
+import { Skills } from '@/components/sections/Skills'
+import { Testimonials } from '@/components/sections/Testimonials'
+import { WorkJourney } from '@/components/sections/WorkJourney'
 import {
   ArrowRight,
   Github,
@@ -15,9 +18,9 @@ import {
   CheckCircle,
 } from 'lucide-react'
 
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 30 },
-  show: (i = 0) => ({
+  show: (i: number = 0) => ({
     opacity: 1,
     y: 0,
     transition: {
@@ -39,68 +42,10 @@ export default function Home() {
         <Hero />
 
         {/* ============ SKILLS & SERVICES ============ */}
-        <section id="skills">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-          >
-            <motion.p className={sectionTitle} variants={fadeUp}>
-              &gt; Skills &amp; services
-            </motion.p>
+        <Skills />
 
-            <motion.p
-              custom={1}
-              variants={fadeUp}
-              className="mb-6 max-w-md text-sm text-zinc-400"
-            >
-              I combine design sense and engineering to ship performant, clean
-              interfaces for modern web apps.
-            </motion.p>
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                {
-                  title: 'Frontend architecture',
-                  desc: 'Scalable React / Next.js architecture with clean folder structure, reusable UI.',
-                },
-                {
-                  title: 'UI implementation',
-                  desc: 'Pixel-perfect responsive UI using TailwindCSS, ShadCN, MUI, Ant Design.',
-                },
-                {
-                  title: 'Animation & UX',
-                  desc: 'Smooth micro-interactions & page transitions with Framer Motion / GSAP.',
-                },
-                {
-                  title: 'Performance optimization',
-                  desc: 'Lighthouse audits, code-splitting, caching, lazy-loading, React Query tuning.',
-                },
-                {
-                  title: 'API integration',
-                  desc: 'REST / GraphQL integration, error handling, auth, secure data flows.',
-                },
-                {
-                  title: 'Frontend mentoring',
-                  desc: 'Code reviews, refactoring, setting best practices for teams.',
-                },
-              ].map((item, i) => (
-                <motion.div
-                  key={item.title}
-                  custom={1 + i}
-                  variants={fadeUp}
-                  className="group rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4 hover:border-pink-400/60 hover:bg-zinc-900/70"
-                >
-                  <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-800 text-xs text-pink-300">
-                    <ChevronRight className="h-4 w-4" />
-                  </div>
-                  <h3 className="text-sm font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-xs text-zinc-400">{item.desc}</p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </section>
+        {/* ============ TESTIMONIALS ============ */}
+        <Testimonials />
 
         {/* ============ FEATURED PROJECTS ============ */}
         <section id="projects">
@@ -113,129 +58,90 @@ export default function Home() {
               &gt; Featured projects
             </motion.p>
 
-            <div className="grid gap-6">
-              {/* Project 1 - Big */}
-              <motion.div
-                custom={0}
-                variants={fadeUp}
-                className="flex flex-col gap-6 rounded-3xl border border-zinc-800 bg-gradient-to-br from-zinc-900/70 to-black p-5 md:flex-row"
-              >
-                <div className="relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-zinc-700 bg-zinc-900/80">
-                  {/* Thay các src / alt bằng hình thật khi bạn có */}
-                  <div className="flex items-center justify-center py-10 text-xs text-zinc-500">
-                    Project preview image
-                  </div>
-                </div>
-                <div className="flex flex-1 flex-col justify-center">
-                  <h3 className="text-lg font-semibold">
-                    DeFi Dashboard &amp; Staking Platform
-                  </h3>
-                  <p className="mt-3 text-xs text-zinc-400">
-                    Analytics dashboard with real-time charts, token staking,
-                    liquidity pools and wallet integration. Built with Next.js,
-                    Wagmi, Viem and TailwindCSS.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2 text-[10px]">
-                    {['Next.js', 'TypeScript', 'Tailwind', 'Wagmi', 'React Query'].map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-full bg-zinc-900 px-3 py-1 text-zinc-300"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="mt-5 flex gap-3 text-xs">
-                    <a
-                      href="#"
-                      className="inline-flex items-center gap-1 text-pink-300 hover:text-pink-200"
-                    >
-                      Live demo
-                      <ArrowRight className="h-3 w-3" />
-                    </a>
-                    <a
-                      href="#"
-                      className="inline-flex items-center gap-1 text-zinc-400 hover:text-zinc-200"
-                    >
-                      GitHub
-                      <Github className="h-3 w-3" />
-                    </a>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Project 2 + 3 small cards */}
-              <div className="grid gap-4 md:grid-cols-2">
-                {[
-                  {
-                    title: 'E-commerce Admin Dashboard',
-                    desc: 'Order management, material requests, permission system, charts.',
-                  },
-                  {
-                    title: 'Creative Portfolio Landing',
-                    desc: 'High-contrast animated portfolio with custom cursor and smooth scroll.',
-                  },
-                ].map((item, i) => (
-                  <motion.div
-                    key={item.title}
-                    custom={1 + i}
-                    variants={fadeUp}
-                    className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4"
-                  >
-                    <div className="relative mb-3 h-32 overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900">
-                      <div className="flex h-full items-center justify-center text-[11px] text-zinc-500">
-                        Thumbnail
-                      </div>
+              <div className="grid gap-6">
+                {/* Project 1 - Big */}
+                <motion.div
+                  custom={0}
+                  variants={fadeUp}
+                  className="flex flex-col gap-6 rounded-3xl border border-zinc-800 bg-gradient-to-br from-zinc-900/70 to-black p-5 md:flex-row"
+                >
+                  <div className="relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-zinc-700 bg-zinc-900/80">
+                    {/* Thay các src / alt bằng hình thật khi bạn có */}
+                    <div className="flex items-center justify-center py-10 text-xs text-zinc-500">
+                      Project preview image
                     </div>
-                    <h3 className="text-sm font-semibold">{item.title}</h3>
-                    <p className="mt-2 text-xs text-zinc-400">{item.desc}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        </section>
+                  </div>
+                  <div className="flex flex-1 flex-col justify-center">
+                    <h3 className="text-lg font-semibold">
+                      DeFi Dashboard &amp; Staking Platform
+                    </h3>
+                    <p className="mt-3 text-xs text-zinc-400">
+                      Analytics dashboard with real-time charts, token staking,
+                      liquidity pools and wallet integration. Built with Next.js,
+                      Wagmi, Viem and TailwindCSS.
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2 text-[10px]">
+                      {['Next.js', 'TypeScript', 'Tailwind', 'Wagmi', 'React Query'].map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-full bg-zinc-900 px-3 py-1 text-zinc-300"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-5 flex gap-3 text-xs">
+                      <a
+                        href="#"
+                        className="inline-flex items-center gap-1 text-pink-300 hover:text-pink-200"
+                      >
+                        Live demo
+                        <ArrowRight className="h-3 w-3" />
+                      </a>
+                      <a
+                        href="#"
+                        className="inline-flex items-center gap-1 text-zinc-400 hover:text-zinc-200"
+                      >
+                        GitHub
+                        <Github className="h-3 w-3" />
+                      </a>
+                    </div>
+                  </div>
+                </motion.div>
 
-        {/* ============ TESTIMONIALS ============ */}
-        <section id="testimonials">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-          >
-            <motion.p className={sectionTitle} variants={fadeUp}>
-              &gt; Testimonials
-            </motion.p>
-
-            <motion.div
-              custom={1}
-              variants={fadeUp}
-              className="relative overflow-hidden rounded-3xl border border-zinc-800 bg-gradient-to-br from-zinc-900/70 to-black p-6"
-            >
-              <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-zinc-800">
-                  <Quote className="h-5 w-5 text-pink-400" />
+                {/* Project 2 + 3 small cards */}
+                <div className="grid gap-4 md:grid-cols-2">
+                  {[
+                    {
+                      title: 'E-commerce Admin Dashboard',
+                      desc: 'Order management, material requests, permission system, charts.',
+                    },
+                    {
+                      title: 'Creative Portfolio Landing',
+                      desc: 'High-contrast animated portfolio with custom cursor and smooth scroll.',
+                    },
+                  ].map((item, i) => (
+                    <motion.div
+                      key={item.title}
+                      custom={1 + i}
+                      variants={fadeUp}
+                      className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4"
+                    >
+                      <div className="relative mb-3 h-32 overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900">
+                        <div className="flex h-full items-center justify-center text-[11px] text-zinc-500">
+                          Thumbnail
+                        </div>
+                      </div>
+                      <h3 className="text-sm font-semibold">{item.title}</h3>
+                      <p className="mt-2 text-xs text-zinc-400">{item.desc}</p>
+                    </motion.div>
+                  ))}
                 </div>
-                <div>
-                  <p className="text-sm font-semibold">Product Manager</p>
-                  <p className="text-xs text-zinc-400">
-                    FinTech startup · 2024
-                  </p>
-                </div>
-              </div>
-              <p className="text-sm text-zinc-300">
-                “Viet Anh delivered a complex dashboard faster than we expected.
-                Animations feel delightful, performance is solid and the code
-                base is clean enough for the team to extend easily.”
-              </p>
-              <div className="mt-4 flex gap-1 text-pink-300">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-pink-400" />
-                ))}
               </div>
             </motion.div>
-          </motion.div>
         </section>
+
+
 
         {/* ============ CREATIVE PROCESS ============ */}
         <section id="process">
@@ -291,48 +197,7 @@ export default function Home() {
         </section>
 
         {/* ============ WORK JOURNEY ============ */}
-        <section id="journey">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-          >
-            <motion.p className={sectionTitle} variants={fadeUp}>
-              &gt; Work journey
-            </motion.p>
-
-            <div className="space-y-3">
-              {[
-                {
-                  year: '2025',
-                  role: 'Senior Frontend Developer · Product team',
-                },
-                {
-                  year: '2024',
-                  role: 'Frontend Developer · FinTech / Web3',
-                },
-                {
-                  year: '2023',
-                  role: 'Frontend Developer · E-commerce platform',
-                },
-                { year: '2022', role: 'Junior Frontend Developer' },
-                { year: '2021', role: 'Freelance & side projects' },
-              ].map((item, i) => (
-                <motion.div
-                  key={item.year}
-                  custom={i}
-                  variants={fadeUp}
-                  className="flex items-center justify-between rounded-full bg-zinc-900/60 px-4 py-3 text-xs"
-                >
-                  <span className="rounded-full bg-emerald-400 px-3 py-1 text-[11px] font-semibold text-black">
-                    {item.year}
-                  </span>
-                  <p className="ml-3 flex-1 text-zinc-300">{item.role}</p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </section>
+        <WorkJourney />
 
         {/* ============ PRICING ============ */}
         <section id="pricing">

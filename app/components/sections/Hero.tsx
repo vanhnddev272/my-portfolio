@@ -43,7 +43,7 @@ export function Hero() {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.1 }}
-        className="w-full max-w-3xl bg-[#0c0c0c] rounded-xl border border-zinc-800/50 overflow-hidden shadow-2xl"
+        className="w-full max-w-4xl bg-[#0c0c0c] rounded-xl border border-zinc-800/50 overflow-hidden shadow-2xl"
       >
         {/* Terminal Header */}
         <div className="bg-zinc-900/50 px-4 py-2 flex items-center gap-2 border-b border-zinc-800/50">
@@ -57,8 +57,8 @@ export function Hero() {
            </div>
         </div>
         
-        <div className="p-8 md:p-16 flex flex-col items-center text-center">
-           <div className="text-zinc-600 text-xs font-mono mb-4 self-start md:self-center">
+        <div className="p-8 md:p-16 flex flex-col items-center">
+           <div className="text-zinc-600 text-xs font-mono mb-4 self-start">
              (c) Macrohard Corporation. All rights reserved.
              <br /><br />
              <span className="text-emerald-500">Celsius@Billy</span> <span className="text-pink-400">MAXGW64</span> ~
@@ -70,7 +70,7 @@ export function Hero() {
              transition={{ delay: 0.2 }}
              className="font-mono text-3xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-12"
            >
-             <div className="text-zinc-500 mb-2 text-left md:text-center w-full">
+             <div className="text-zinc-500 mb-2 text-left w-full">
                $ git commit -m
              </div>
              <div className="text-white">

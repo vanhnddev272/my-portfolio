@@ -1,53 +1,69 @@
 'use client'
 
-import { Code2, Layout, Sparkles, Smartphone } from 'lucide-react'
-import { Section } from '../layout/Section'
+import { FolderClosed, Palette } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 const skills = [
   {
-    icon: <Layout size={22} />,
-    title: 'UI Engineering',
-    desc: 'Pixel-perfect responsive layouts with Tailwind CSS & design systems.'
+    title: 'Frontend\ndevelopment',
+    iconColor: 'text-white',
+    fillColor: 'fill-white',
   },
   {
-    icon: <Code2 size={22} />,
-    title: 'Frontend Architecture',
-    desc: 'Clean modular code, state management, performance optimization.'
+    title: 'Mobile app\ndevelopment',
+    iconColor: 'text-emerald-400',
+    fillColor: 'fill-emerald-400',
   },
   {
-    icon: <Smartphone size={22} />,
-    title: 'Micro-interactions',
-    desc: 'Smooth animations & transitions with Framer Motion / GSAP.'
+    title: 'Wearables app\ndevelopment',
+    iconColor: 'text-emerald-400',
+    fillColor: 'fill-emerald-400',
   },
   {
-    icon: <Sparkles size={22} />,
-    title: 'Web3 / Fintech',
-    desc: 'dApps, wallet integrations, and data-heavy dashboards.'
-  }
+    title: 'Backend\ndevelopment',
+    iconColor: 'text-white',
+    fillColor: 'fill-white',
+  },
 ]
 
 export function Skills() {
   return (
-    <Section id="skills" subtitle="Skills & services" title="">
-      <div className="grid gap-4 md:grid-cols-2">
+    <section id="skills" className="w-full max-w-4xl mx-auto px-4 py-20">
+      {/* Header */}
+      <div className="mb-12 flex flex-col items-center text-center">
+        <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-900 text-zinc-400">
+          <Palette size={18} />
+        </div>
+        <h2 className="font-mono mb-2 text-2xl font-bold md:text-3xl">
+          <span className="text-zinc-600 mr-2">&gt;</span>
+          <span className="text-pink-300">Skills</span>{' '}
+          <span className="text-white">& services</span>
+        </h2>
+        <p className="text-xs text-zinc-500">Things I can help you with</p>
+      </div>
+
+      {/* Grid */}
+      <div className="grid gap-4 sm:grid-cols-2">
         {skills.map((skill, idx) => (
           <motion.div
-            key={skill.title}
-            whileHover={{ y: -4, scale: 1.01 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-            className="relative overflow-hidden rounded-2xl border border-zinc-700/40 bg-gradient-to-br from-zinc-900/70 to-black/80 p-4"
+            key={idx}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: idx * 0.1, duration: 0.5 }}
+            className="group relative flex aspect-square flex-col items-center justify-center rounded-3xl border border-zinc-800 bg-zinc-900/30 p-6 text-center transition-colors hover:bg-zinc-900/50"
           >
-            <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-800 text-rose-300">
-              {skill.icon}
-            </div>
-            <h3 className="text-sm font-medium mb-1">{skill.title}</h3>
-            <p className="text-xs text-zinc-400 leading-relaxed">
-              {skill.desc}
-            </p>
+            <FolderClosed
+              size={100}
+              className={`mb-6 ${skill.iconColor} ${skill.fillColor}`}
+              strokeWidth={1.5}
+            />
+            <h3 className="whitespace-pre-line text-lg font-medium text-zinc-200">
+              {skill.title}
+            </h3>
           </motion.div>
         ))}
       </div>
-    </Section>
+    </section>
   )
 }
