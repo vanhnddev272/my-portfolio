@@ -3,6 +3,7 @@ import './globals.css'
 import { SnowBackground } from '@/components/ui/SnowBackground'
 import { ScrollMask } from '@/components/ui/ScrollMask'
 import ScrollProgressIndicator from '@/components/ui/ScrollProgressIndicator'
+import { SmoothScroll } from '@/components/ui/SmoothScroll'
 import { Space_Grotesk } from 'next/font/google'
 
 const spaceGrotesk = Space_Grotesk({
@@ -25,6 +26,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`bg-[#050608] text-zinc-100 antialiased ${spaceGrotesk.className}`}>
+        <SmoothScroll />
         <SnowBackground />
         <ScrollProgressIndicator />
         <ScrollMask />
