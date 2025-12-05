@@ -7,6 +7,7 @@ import { Hero } from '@/components/sections/Hero'
 import { Skills } from '@/components/sections/Skills'
 import { Testimonials } from '@/components/sections/Testimonials'
 import { WorkJourney } from '@/components/sections/WorkJourney'
+import { Contact } from '@/components/sections/Contact'
 import {
   ArrowRight,
   Github,
@@ -337,93 +338,7 @@ export default function Home() {
         </section>
 
         {/* ============ CONTACT ============ */}
-        <section id="contact" className="pb-10">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-            className="space-y-6"
-          >
-            <motion.p className={sectionTitle} variants={fadeUp}>
-              &gt; Contact
-            </motion.p>
-
-            <motion.div
-              custom={1}
-              variants={fadeUp}
-              className="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-5"
-            >
-              <p className="text-sm text-zinc-200">
-                Have a project in mind? Let&apos;s build something smooth and
-                delightful together.
-              </p>
-
-              <form className="mt-4 space-y-3 text-xs">
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <input
-                    placeholder="Your name"
-                    className="rounded-xl border border-zinc-700 bg-black/40 px-3 py-2 text-xs outline-none focus:border-pink-400"
-                  />
-                  <input
-                    placeholder="Email"
-                    className="rounded-xl border border-zinc-700 bg-black/40 px-3 py-2 text-xs outline-none focus:border-pink-400"
-                  />
-                </div>
-                <input
-                  placeholder="Project type / company"
-                  className="w-full rounded-xl border border-zinc-700 bg-black/40 px-3 py-2 text-xs outline-none focus:border-pink-400"
-                />
-                <textarea
-                  placeholder="Describe your project, timeline and budget..."
-                  rows={4}
-                  className="w-full rounded-xl border border-zinc-700 bg-black/40 px-3 py-2 text-xs outline-none focus:border-pink-400"
-                />
-                <button
-                  type="submit"
-                  className="mt-2 inline-flex items-center justify-center rounded-full bg-pink-400 px-6 py-2 text-xs font-semibold text-black shadow-lg shadow-pink-500/40 hover:bg-pink-300"
-                >
-                  Send message
-                </button>
-              </form>
-
-              <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-zinc-400">
-                <span>Or reach me directly:</span>
-                <a
-                  href="mailto:you@example.com"
-                  className="inline-flex items-center gap-1 hover:text-zinc-100"
-                >
-                  <Mail className="h-4 w-4" />
-                  you@example.com
-                </a>
-                <a
-                  href="https://github.com/"
-                  target="_blank"
-                  className="inline-flex items-center gap-1 hover:text-zinc-100"
-                >
-                  <Github className="h-4 w-4" />
-                  GitHub
-                </a>
-                <a
-                  href="https://linkedin.com/"
-                  target="_blank"
-                  className="inline-flex items-center gap-1 hover:text-zinc-100"
-                >
-                  <Linkedin className="h-4 w-4" />
-                  LinkedIn
-                </a>
-              </div>
-            </motion.div>
-
-            <motion.div
-              custom={2}
-              variants={fadeUp}
-              className="flex flex-col items-center justify-between gap-2 border-t border-zinc-900 pt-4 text-[11px] text-zinc-500 sm:flex-row"
-            >
-              <p>© {new Date().getFullYear()} Viet Anh · Frontend Developer</p>
-              <p>Built with Next.js · TailwindCSS · Framer Motion</p>
-            </motion.div>
-          </motion.div>
-        </section>
+        <Contact />
       </div>
     </main>
   )
