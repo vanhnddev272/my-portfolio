@@ -1,31 +1,27 @@
 'use client'
 
-import { useEffect } from 'react'
-import Lenis from 'lenis'
+import { ReactLenis } from 'lenis/react'
+import 'lenis/dist/lenis.css'
 
-export function SmoothScroll() {
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 2.0,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 2,
-    })
+interface SmoothScrollProps {
+  children: React.ReactNode
+}
 
-    function raf(time: number) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
-    }
-
-    requestAnimationFrame(raf)
-
-    return () => {
-      lenis.destroy()
-    }
-  }, [])
-
-  return null
+export function SmoothScroll({ children }: SmoothScrollProps) {
+  return (
+    <ReactLenis
+      root
+      options={{
+        duration: 1.5, // Thời gian cuộn (càng cao càng mượt nhưng chậm)
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Easing function
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 2,
+      }}
+    >
+      {children}
+    </ReactLenis>
+  )
 }

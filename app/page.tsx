@@ -64,7 +64,7 @@ export default function Home() {
                 <motion.div
                   custom={0}
                   variants={fadeUp}
-                  className="flex flex-col gap-6 rounded-3xl border border-zinc-800 bg-gradient-to-br from-zinc-900/70 to-black p-5 md:flex-row"
+                  className="flex flex-col gap-6 rounded-3xl border border-zinc-800 bg-linear-to-br from-zinc-900/70 to-black p-5 md:flex-row"
                 >
                   <div className="relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-zinc-700 bg-zinc-900/80">
                     {/* Thay các src / alt bằng hình thật khi bạn có */}
@@ -214,7 +214,7 @@ export default function Home() {
             <motion.div
               custom={1}
               variants={fadeUp}
-              className="mx-auto max-w-md rounded-3xl border border-zinc-800 bg-gradient-to-b from-zinc-900/70 to-black p-6 text-center"
+              className="mx-auto max-w-md rounded-3xl border border-zinc-800 bg-linear-to-b from-zinc-900/70 to-black p-6 text-center"
             >
               <p className="mb-2 text-xs uppercase tracking-[0.25em] text-zinc-400">
                 Most popular
